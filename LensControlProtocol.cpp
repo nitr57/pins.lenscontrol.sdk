@@ -35,7 +35,7 @@ namespace LensControl
     {
         if (!device)
         {
-            return LC_ERROR_NULL_POINTER;
+            return false;
         }
 
         if (!device->port || !device->port->IsOpen())
@@ -50,7 +50,7 @@ namespace LensControl
         if (!device->port->Write((const unsigned char *)command, strlen(command)))
         {
             LC_DEBUG("SendCommand: Write failed");
-            return LC_ERROR_COMMUNICATION;
+            return false;
         }
 
         return true;
